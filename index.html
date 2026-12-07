@@ -32,7 +32,7 @@
         .block { margin-bottom: 32px; }
         .layout { display: flex; gap: 32px; margin: 24px 0 32px; align-items: flex-start; }
         .menu { display: flex; flex-direction: column; gap: 4px; flex: 0 0 130px; }
-        .menu a { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: #000; text-decoration: none; border: 1px solid #000; padding: 4px 10px; }
+        .menu a { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 400; color: #000; text-decoration: none; border: 1px solid #000; padding: 4px 10px; }
         .menu a:hover, .menu a.active { background: #000; color: #eaebea; }
         main { flex: 1; min-width: 0; }
         .email-text { margin-top: 6px; }
@@ -157,6 +157,26 @@
 		<ul class="bio-list block">
 			<li class="section-header">About</li>
 			<br>
+						<li class="expandable"> <span class="arrow"></span> Brief personal history
+					<ul class="sub-list">
+						<li> ○ Dropped out of UC Santa Cruz after one year to become an artist. Got into "better" schools, but chose UCSC because it seemed the most "indie."</li>
+						<br>
+						<li> ○ Worked in a cafe, then construction, then drove across the country to Philadelphia with my cousin. Delivered bagels and worked at an afterschool.</li>
+						<br>
+						<li> ○ Moved to New York. Still wanted to be an artist. Worked in a bakery, then at a design firm as an admin assistant.</li>
+						<br>
+						<li> ○ In NYC realized I didn't understand the world, "technology," science, and definitely didn't understand money. I read a lot (maybe too many) books.</li>
+						<br>
+						<li> ○ Went back to UC Santa Cruz. Did some CS, majored in economics. Took a few years of Japanese and lived in Tokyo.</li>
+						<br>
+						<li> ○ Graduated. Became a financial reporter, mostly covering crypto.</li>
+						<br>
+						<li> ○ Worked for a family office helping run ops, sales, editorial, design, for its research newsletter.</li>
+						<br>
+						<li> ○ Career break. Learning about AI safety. Made a few <a href="#projects">projects</a>. Teaching chess in San Francisco schools.</li>
+					</ul>
+				</li>
+			<br>
 						<li class="expandable"> <span class="arrow"></span> Core beliefs
 					<ul class="sub-list">
 						<li> ○ We rarely need more "content." We need the right information delivered to us with appropriate context such that we know it's what's actually important.</li>
@@ -171,14 +191,14 @@
 					</ul>
 				</li>
 			<br>
-			<li class="expandable"> <span class="arrow"></span> Has a few hobbies
+			<li class="expandable"> <span class="arrow"></span> Hobbies
 					<ul class="sub-list">
 						<li> ○ <a href="https://sfhoopsleague.com/" target="_blank">basketball: league</a> (highlights: <a href="https://www.youtube.com/watch?v=wlHSMhhMchk&t=50s" target="_blank">1</a>,<a href="https://www.youtube.com/watch?v=8RQF1V1tNw0&t=164s" target="_blank">2</a>,<a href="https://www.youtube.com/watch?v=8RQF1V1tNw0&t=143s" target="_blank">3</a>) and pickup</li>
 						<li> ○ <a href="https://www.chess.com/member/CM480" target="_blank">chess</a></li>
 					</ul>
 				</li>
 			<br>
-			<li class="expandable"> <span class="arrow"></span> Some favorite books + personal takes from them
+			<li class="expandable"> <span class="arrow"></span> Select books (hit >> for a one sentence takeaway)
 					<ul class="sub-list">
 						<li class="expandable"> <span class="arrow chevron"></span> <a href="https://www.abebooks.com/9781594205071/Behave-Biology-Humans-Best-Worst-1594205078/plp">Behave</a> by Robert Sapolsky
 							<ul class="sub-list">
@@ -190,9 +210,17 @@
 								<li class="review-text">You can work your whole life on something only to have people dismiss your work in one sentence and never think about it again.</li>
 							</ul>
 						</li>
-						<li> ○ <a href="https://www.abebooks.com/9781455586691/Deep-Work-Rules-Focused-Success-1455586692/plp">Deep Work</a> by Cal Newport</li>
+						<li class="expandable"> <span class="arrow chevron"></span> <a href="https://www.abebooks.com/9781455586691/Deep-Work-Rules-Focused-Success-1455586692/plp">Deep Work</a> by Cal Newport
+							<ul class="sub-list">
+								<li class="review-text">It's easy to value getting cognitively simple tasks done, but true long stretches of focus are what change your life and others' for the better.</li>
+							</ul>
+						</li>
 						<li> ○ <a href="https://www.abebooks.com/9780999136744/Central-Banking-101-Wang-Joseph-0999136747/plp">Central Banking 101</a> by Joseph Wang</li>
-						<li> ○ <a href="https://www.abebooks.com/9780061655555/Barbarians-Gate-Story-America%E2%80%99s-Notorious-0061655554/plp">Barbarians at the Gate</a> by Bryan Burrough and John Helyar</li>
+						<li class="expandable"> <span class="arrow chevron"></span> <a href="https://www.abebooks.com/9780061655555/Barbarians-Gate-Story-America%E2%80%99s-Notorious-0061655554/plp">Barbarians at the Gate</a> by Bryan Burrough and John Helyar
+							<ul class="sub-list">
+								<li class="review-text">It is incredible how much "finance" can go on behind the scenes, even for companies whose products are entirely non-financial.</li>
+							</ul>
+						</li>
 						<li> ○ <a href="https://www.abebooks.com/9781422160596/Understanding-Michael-Porter-Essential-Guide-1422160599/plp">Understanding Michael Porter</a> by Joan Magretta</li>
 						<li> ○ <a href="https://www.abebooks.com/9780375727016/Elementary-Particles-Michel-Houellebecq-0375727019/plp">Elementary Particles</a> by Michel Houellebecq</li>
 						<li> ○ <a href="https://www.abebooks.com/9780679744399/Pretty-Horses-Border-Trilogy-Book-0679744398/plp">All the Pretty Horses</a> by Cormac McCarthy</li>
@@ -217,14 +245,12 @@
 						<li> ○ <a href="https://www.abebooks.com/9780143037880/Singularity-Near-When-Humans-Transcend-0143037889/plp">The Singularity Is Near</a> by Ray Kurzweil</li>
 						<li> ○ <a href="https://www.abebooks.com/9780307390998/Master-Switch-Rise-Fall-Information-0307360993/plp">The Master Switch</a> by Tim Wu</li>
 						<li> ○ <a href="https://www.abebooks.com/9781400096237/Information-History-Theory-Flood-Gleick-1400096235/plp">The Information</a> by James Gleick</li>
-						<li> ○ <a href="https://www.abebooks.com/9780307744258/Mathematical-Universe-Quest-Ultimate-Nature-0307744256/plp">Our Mathematical Universe</a> by Max Tegmark</li>
 					</ul>
 				</li>
 			<br>
 			<li class="expandable"> <span class="arrow"></span> Formal education
 					<ul class="sub-list">
 						<li> ○ BA in Economics from University of California Santa Cruz, Honors</li>
-						<li> ○ Regret declining acceptance to UC San Diego</li>
 						<li class="expandable"> <span class="arrow"></span> <b><u>select classes:</u></b>
 							<ul class="sub-list">
 								<li> ○ International Finance</li>
