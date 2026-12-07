@@ -21,6 +21,7 @@
         .writing ul { list-style: none; padding: 0; margin: 0; }
         .writing .essay { font-size: 14px; line-height: 1.5; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 16px; }
         .writing .essay a { color: #000; }
+        .item-date { float: right; margin-left: 16px; font-size: 12px; color: #6c6c63; }
         .writing .date { font-size: 12px; color: #6c6c63; white-space: nowrap; }
         .writing .sub { font-size: 12px; color: #6c6c63; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 8px; }
         .writing .wip { font-size: 14px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 16px; }
@@ -75,7 +76,7 @@
 				</div>
 				<div class="panel" id="p-predictions">
 		<ul class="bio-list block">
-			<li class="section-header">Predictions <span class="pred-meta" id="pred-updated"></span></li>
+			<li class="section-header">Predictions</li>
 			<br>
 			<li id="predictions"></li>
 		</ul>
@@ -131,7 +132,7 @@
 				<li class="section-header">Projects</li>
 				<br>
 				<!-- Demo link pre-consolidation, may move -->
-			<li class="expandable"> <span class="arrow"></span> Prototyping an AI matching layer for online communities, <a href="https://graph2-production-831d.up.railway.app/bluedot-demo-owen.html">Graph</a>
+			<li class="expandable"> <span class="arrow"></span> Prototyping an AI matching layer for online communities, <a href="https://graph2-production-831d.up.railway.app/bluedot-demo-owen.html">Graph</a><span class="item-date">2026</span>
 					<ul class="sub-list">
 						<li> ○ Creates profiles of people's goals, skills, and interests in the context of a subgroup</li>
 						<li> ○ Matches people with opportunities based on their interests</li>
@@ -140,7 +141,7 @@
 					</ul>
 				</li>
 			<br>
-			<li class="expandable"> <span class="arrow"></span> Made/making productivity app, <a href="https://frontburner.xyz/">Front Burner</a> (<a href="assets/frontburner-demo.mp4">explainer</a>)
+			<li class="expandable"> <span class="arrow"></span> Made/making productivity app, <a href="https://frontburner.xyz/">Front Burner</a> (<a href="assets/frontburner-demo.mp4">explainer</a>)<span class="item-date">2026</span>
 					<ul class="sub-list">
 						<li> ○ A central place to visually manage the shifting priorities that come up in the day-to-day</li>
 						<li> ○ Demo running <a href="https://frontburner.xyz/">here</a></li>
@@ -254,13 +255,13 @@
 	<script>
 		// To add a prediction, add an object. To update one, push the old
 		// probability into `history` and change `p`. To resolve, set outcome.
-		const PRED_UPDATED = "Dec 6, 2026";
 		const PREDICTIONS = [
 			{
 				claim: "The US 10Y Treasury yield closes at 5.5%+ on at least one day by year-end 2026",
 				p: 65,
 				history: [],             // earlier estimates, oldest first, e.g. [50, 58]
 				outcome: null,           // null (open), "yes", or "no"
+				date: "Sep 25, 2026",
 				made: "Sep 25, 2026, with the 10-year at 5.18%",
 				archived: "https://archive.ph/GvUVH",
 				resolves: '<a href="https://fred.stlouisfed.org/series/DGS10">U.S. Treasury daily yield data (FRED: DGS10)</a>'
@@ -270,6 +271,7 @@
 				p: 80,
 				history: [],
 				outcome: null,
+				date: "Oct 3, 2026",
 				made: "Oct 3, 2026, with the sector at 22.48M jobs",
 				archived: "https://archive.ph/qscei",
 				resolves: '<a href="https://fred.stlouisfed.org/series/USPBS">BLS payroll data (FRED: USPBS)</a>'
@@ -279,17 +281,17 @@
 				p: 50,
 				history: [],
 				outcome: null,
+				date: "Dec 6, 2026",
 				made: "Dec 6, 2026, with ANT at $126.06",
 				resolves: '<a href="https://finance.yahoo.com/quote/ANT/history">ANT daily price history (Yahoo Finance)</a>'
 			}
 		];
 
-		document.getElementById('pred-updated').textContent = 'last update ' + PRED_UPDATED;
-		document.getElementById('predictions').outerHTML = PREDICTIONS.map(d => {
+		document.getElementById('predictions').outerHTML = PREDICTIONS.slice().sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).map(d => {
 			const dots = d.history.map(h => `<span class="pred-dot past" style="left:${h}%"></span>`).join('');
 			const status = d.outcome ? ` <span class="pred-meta">resolved ${d.outcome.toUpperCase()}</span>` : '';
 			return `
-			<li class="expandable prediction ${d.outcome || ''}"> <span class="arrow"></span> ${d.claim}${status}
+			<li class="expandable prediction ${d.outcome || ''}"> <span class="arrow"></span> ${d.claim}${status}<span class="item-date">${d.date}</span>
 				<div class="pred-row">
 					<span class="pred-end">0</span>
 					<span class="pred-track">${dots}<span class="pred-dot" style="left:${d.p}%"></span></span>
