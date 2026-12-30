@@ -307,7 +307,7 @@
 				claim: "The US 10Y Treasury yield closes at 5.5%+ on at least one day by year-end 2026",
 				p: 65,
 				history: [],             // earlier estimates, oldest first, e.g. [50, 58]
-				outcome: null,           // null (open), "yes", or "no"
+				outcome: "no",           // null (open), "yes", or "no"
 				date: "Sep 25, 2026",
 				made: "Sep 25, 2026, with the 10-year at 5.18%",
 				archived: "https://archive.ph/GvUVH",
@@ -348,8 +348,10 @@
 		document.getElementById('predictions').outerHTML = PREDICTIONS.slice().sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).map(d => {
 			const dots = d.history.map(h => `<span class="pred-dot past" style="left:${h}%"></span>`).join('');
 			const status = d.outcome ? ` <span class="pred-meta">resolved ${d.outcome.toUpperCase()}</span>` : '';
+			// Right or wrong depends on which side of 50% the call was; 50% is neither.
+			const verdict = !d.outcome || d.p === 50 ? '' : (d.outcome === 'yes') === (d.p > 50) ? 'correct' : 'incorrect';
 			return `
-			<li class="expandable prediction ${d.outcome || ''}"> <span class="arrow"></span> ${d.claim}${status}<span class="item-date">${d.date}</span>
+			<li class="expandable prediction ${verdict}"> <span class="arrow"></span> ${d.claim}${status}<span class="item-date">${d.date}</span>
 				<div class="pred-row">
 					<span class="pred-end">0</span>
 					<span class="pred-track">${dots}<span class="pred-dot" style="left:${d.p}%"></span></span>
@@ -362,6 +364,7 @@
 					${d.archived ? `<li> ○ archived: <a href="${d.archived}">snapshot</a></li>` : ''}
 					<li> ○ resolves on: ${d.resolves}</li>
 				</ul>
+				${verdict ? `<span class="pred-verdict">[${verdict.toUpperCase()}]</span>` : ''}
 			</li>
 			<br>`;
 		}).join('');

@@ -876,8 +876,29 @@ hr {
     min-width: 3.5ch;
     text-align: right;
 }
-.prediction.yes .pred-dot:not(.past) { background: #3f7a4f; }
-.prediction.no .pred-dot:not(.past) { background: #8f3b3b; }
+
+/* Resolved calls: tinted box, verdict in the bottom right corner */
+.prediction.correct,
+.prediction.incorrect { position: relative; }
+.prediction.correct { background-color: #dbe8dd; }
+.prediction.incorrect { background-color: #f0d9d7; }
+@media (hover: hover) and (pointer: fine) {
+    .prediction.correct:hover:not(:has(> .sub-list:hover)) { background-color: #c5dac9; }
+    .prediction.incorrect:hover:not(:has(> .sub-list:hover)) { background-color: #e3bcb9; }
+}
+.pred-verdict {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-weight: 700;
+}
+.prediction.correct .pred-verdict { color: #3f7a4f; }
+.prediction.incorrect .pred-verdict { color: #8f3b3b; }
+/* Give the verdict its own line when it could collide with other text */
+.prediction.open:has(> .pred-verdict) { padding-bottom: 2.5em; }
+@media (max-width: 800px) {
+    .prediction:has(> .pred-verdict) { padding-bottom: 2.5em; }
+}
 
 /* Side-by-side comparison images in essays, forced to identical size */
 .tweet-pair { display: flex; flex-direction: column; gap: 8px; max-width: 510px; margin: 21px auto; }
